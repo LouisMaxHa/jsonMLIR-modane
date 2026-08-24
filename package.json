@@ -1,0 +1,17 @@
+{
+  "name": "@jsonmlir/ts-ast",
+  "version": "0.0.0-dev",
+  "description": "TypeScript AST builder for jsonMLIR (generated from Pydantic)",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "example": "npx tsx example.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
