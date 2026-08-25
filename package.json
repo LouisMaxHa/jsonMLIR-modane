@@ -1,16 +1,18 @@
 {
   "name": "@jsonmlir/ts-ast",
   "version": "0.0.0-dev",
-  "description": "TypeScript AST builder for jsonMLIR (generated from Pydantic)",
+  "description": "TypeScript AST builder for jsonMLIR (generated from Pydantic JSON Schema)",
   "type": "module",
   "main": "./index.ts",
   "exports": {
     ".": "./index.ts"
   },
   "scripts": {
+    "generate": "npx json2ts schema/ast.schema.json -o generated/schema.ts --additionalProperties=false",
     "example": "npx tsx example.ts"
   },
   "devDependencies": {
+    "json-schema-to-typescript": "^15.0.4",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }

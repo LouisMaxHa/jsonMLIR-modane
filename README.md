@@ -1,13 +1,18 @@
 # jsonMLIR-modane
 
-TypeScript AST builder for [jsonMLIR](https://github.com/LouisMaxHa/jsonMLIR).
-
-- **`generated/`** — auto-generated from Pydantic (`python scripts/generate_ts_ast.py` in the parent repo). Do not edit.
-- **`manual.ts`** — DSL, `parseTy`, struct registry, `generateJson`. Never overwritten by the generator.
+TypeScript AST for [jsonMLIR](https://github.com/LouisMaxHa/jsonMLIR), generated from the shared Pydantic JSON Schema.
 
 ```bash
+# From the parent repo
+python scripts/generate_ts_ast.py
+
+# Run the example DSL
 npm install
-npm run example   # prints JSON for examples/somme
+npm run example
 ```
 
-JSON wire format uses `"$type"` as the discriminant field.
+Layout:
+
+- `schema/ast.schema.json` — exported from Pydantic (`jsonmlir.schema.export`)
+- `generated/schema.ts` — TypeScript interfaces (`json-schema-to-typescript`)
+- `manual.ts` — DSL helpers (plain JSON objects), never overwritten

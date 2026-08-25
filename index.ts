@@ -1,2 +1,2 @@
-export * from './generated/index.js';
+export * from './generated/schema.js';
 export * from './manual.js';
