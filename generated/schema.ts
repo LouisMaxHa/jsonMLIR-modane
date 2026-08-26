@@ -10,6 +10,7 @@
  * @maxItems 4
  */
 export type StructField = [string, TyNode, number, number];
+export type TyNode = TyScalar | TyStruct | TyMemref | TyBuffer | TySOA | TyPtr | TySSA;
 /**
  * Scalaire MLIR. La valeur JSON est le nom (``i64``, ``index``, …).
  */
@@ -30,7 +31,6 @@ export type Scalar =
   | "f80"
   | "f128"
   | "index";
-export type TyNode = TyScalar | TyStruct | TyMemref | TyBuffer | TySOA | TyPtr | TySSA;
 export type ReturnTypes = (TyScalar | TyStruct | TyMemref | TyBuffer | TySOA | TyPtr | TySSA)[];
 export type JsonOp =
   BinaryOp | CallOp | ConstOp | CondOp | VarOp | WhileOp | PrintOp | SetOp | AllocOp | AllocaOp | MathOp | UnaryOp;
@@ -51,18 +51,6 @@ export interface DefineStructOp {
   name: string;
   size: number;
   fields: StructField[];
-}
-/**
- * Déclare la signature d'une fonction (nom, types d'entrée, types de sortie).
- *
- * Ne génère aucun IR — alimente uniquement le registre global utilisé par
- * CallOp pour résoudre les types de retour et vérifier les types des arguments.
- */
-export interface DefineFunctionOp {
-  op: "define_function";
-  name: string;
-  args?: [string, TyNode][];
-  return_types?: ReturnTypes;
 }
 export interface TyScalar {
   type: "scalar";
@@ -93,6 +81,18 @@ export interface TyPtr {
 }
 export interface TySSA {
   type: "ssa";
+}
+/**
+ * Déclare la signature d'une fonction (nom, types d'entrée, types de sortie).
+ *
+ * Ne génère aucun IR — alimente uniquement le registre global utilisé par
+ * CallOp pour résoudre les types de retour et vérifier les types des arguments.
+ */
+export interface DefineFunctionOp {
+  op: "define_function";
+  name: string;
+  args?: [string, TyNode][];
+  return_types?: ReturnTypes;
 }
 export interface FunctionOp {
   op: "function";

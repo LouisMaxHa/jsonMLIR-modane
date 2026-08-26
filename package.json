@@ -8,7 +8,7 @@
     ".": "./index.ts"
   },
   "scripts": {
-    "generate": "npx json2ts schema/ast.schema.json -o generated/schema.ts --additionalProperties=false",
+    "generate": "npx json2ts json_schema.json -o generated/schema.ts --additionalProperties=false",
     "example": "npx tsx example.ts"
   },
   "devDependencies": {

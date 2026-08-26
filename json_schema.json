@@ -276,49 +276,15 @@
           "items": {
             "maxItems": 2,
             "minItems": 2,
-            "prefixItems": [
+            "type": "array",
+            "items": [
               {
                 "type": "string"
               },
               {
-                "discriminator": {
-                  "mapping": {
-                    "buffer": "#/$defs/TyBuffer",
-                    "memref": "#/$defs/TyMemref",
-                    "ptr": "#/$defs/TyPtr",
-                    "scalar": "#/$defs/TyScalar",
-                    "soa": "#/$defs/TySOA",
-                    "ssa": "#/$defs/TySSA",
-                    "struct": "#/$defs/TyStruct"
-                  },
-                  "propertyName": "type"
-                },
-                "oneOf": [
-                  {
-                    "$ref": "#/$defs/TyScalar"
-                  },
-                  {
-                    "$ref": "#/$defs/TyStruct"
-                  },
-                  {
-                    "$ref": "#/$defs/TyMemref"
-                  },
-                  {
-                    "$ref": "#/$defs/TyBuffer"
-                  },
-                  {
-                    "$ref": "#/$defs/TySOA"
-                  },
-                  {
-                    "$ref": "#/$defs/TyPtr"
-                  },
-                  {
-                    "$ref": "#/$defs/TySSA"
-                  }
-                ]
+                "$ref": "#/$defs/TyNode"
               }
-            ],
-            "type": "array"
+            ]
           },
           "type": "array"
         },
@@ -416,49 +382,15 @@
           "items": {
             "maxItems": 2,
             "minItems": 2,
-            "prefixItems": [
+            "type": "array",
+            "items": [
               {
                 "type": "string"
               },
               {
-                "discriminator": {
-                  "mapping": {
-                    "buffer": "#/$defs/TyBuffer",
-                    "memref": "#/$defs/TyMemref",
-                    "ptr": "#/$defs/TyPtr",
-                    "scalar": "#/$defs/TyScalar",
-                    "soa": "#/$defs/TySOA",
-                    "ssa": "#/$defs/TySSA",
-                    "struct": "#/$defs/TyStruct"
-                  },
-                  "propertyName": "type"
-                },
-                "oneOf": [
-                  {
-                    "$ref": "#/$defs/TyScalar"
-                  },
-                  {
-                    "$ref": "#/$defs/TyStruct"
-                  },
-                  {
-                    "$ref": "#/$defs/TyMemref"
-                  },
-                  {
-                    "$ref": "#/$defs/TyBuffer"
-                  },
-                  {
-                    "$ref": "#/$defs/TySOA"
-                  },
-                  {
-                    "$ref": "#/$defs/TyPtr"
-                  },
-                  {
-                    "$ref": "#/$defs/TySSA"
-                  }
-                ]
+                "$ref": "#/$defs/TyNode"
               }
-            ],
-            "type": "array"
+            ]
           },
           "type": "array"
         },
@@ -614,46 +546,12 @@
       "type": "array",
       "minItems": 4,
       "maxItems": 4,
-      "prefixItems": [
+      "items": [
         {
           "type": "string"
         },
         {
-          "discriminator": {
-            "mapping": {
-              "buffer": "#/$defs/TyBuffer",
-              "memref": "#/$defs/TyMemref",
-              "ptr": "#/$defs/TyPtr",
-              "scalar": "#/$defs/TyScalar",
-              "soa": "#/$defs/TySOA",
-              "ssa": "#/$defs/TySSA",
-              "struct": "#/$defs/TyStruct"
-            },
-            "propertyName": "type"
-          },
-          "oneOf": [
-            {
-              "$ref": "#/$defs/TyScalar"
-            },
-            {
-              "$ref": "#/$defs/TyStruct"
-            },
-            {
-              "$ref": "#/$defs/TyMemref"
-            },
-            {
-              "$ref": "#/$defs/TyBuffer"
-            },
-            {
-              "$ref": "#/$defs/TySOA"
-            },
-            {
-              "$ref": "#/$defs/TyPtr"
-            },
-            {
-              "$ref": "#/$defs/TySSA"
-            }
-          ]
+          "$ref": "#/$defs/TyNode"
         },
         {
           "type": "integer"
